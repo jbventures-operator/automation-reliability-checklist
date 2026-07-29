@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "title": "Automation reliability review",
+  "evidencePolicy": "Record safe references only. Never place secrets, customer data, or private logs here.",
+  "checks": [
+    {
+      "id": "trigger-and-inputs",
+      "category": "inputs",
+      "severity": "critical",
+      "question": "Are the trigger, input contract, validation, and duplicate-event behavior defined?",
+      "evidence": "Link to a sanitized contract, test, or runbook.",
+      "owner": "Named workflow owner"
+    },
+    {
+      "id": "failure-path",
+      "category": "failure-handling",
+      "severity": "critical",
+      "question": "Are retries bounded, permanent failures visible, and unsafe partial effects prevented or reconciled?",
+      "evidence": "Link to a sanitized failure test or recovery runbook.",
+      "owner": "Named workflow owner"
+    },
+    {
+      "id": "observability",
+      "category": "observability",
+      "severity": "high",
+      "question": "Can an operator identify a failed run and the next safe action without inspecting private payloads?",
+      "evidence": "Link to safe alert, dashboard, or runbook references.",
+      "owner": "Named operator"
+    },
+    {
+      "id": "recovery",
+      "category": "recovery",
+      "severity": "high",
+      "question": "Is there a documented rollback, replay, or compensating action with an owner?",
+      "evidence": "Link to a sanitized recovery procedure.",
+      "owner": "Named workflow owner"
+    },
+    {
+      "id": "change-control",
+      "category": "change-control",
+      "severity": "medium",
+      "question": "Is the change reviewable, versioned, and tested with representative non-sensitive fixtures?",
+      "evidence": "Link to a pull request, test plan, or release record.",
+      "owner": "Named change owner"
+    },
+    {
+      "id": "dependency-boundaries",
+      "category": "dependencies",
+      "severity": "medium",
+      "question": "Are external dependencies, timeouts, rate limits, and degraded-mode behavior identified?",
+      "evidence": "Link to a safe dependency inventory or runbook.",
+      "owner": "Named workflow owner"
+    }
+  ]
+}

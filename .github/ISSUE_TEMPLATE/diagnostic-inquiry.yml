@@ -1,0 +1,33 @@
+name: Diagnostic inquiry
+description: Ask whether a GBP 299 automation reliability diagnostic is a scope fit.
+title: "Diagnostic inquiry: "
+labels:
+  - diagnostic-inquiry
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This public form is for scope fit only. Do not include credentials, tokens, customer data, private logs, or production URLs. Opening an issue is not a purchase or a commitment.
+  - type: textarea
+    id: automation
+    attributes:
+      label: Automation context
+      description: Describe the automation at a high level using non-sensitive language.
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Review question
+      description: What decision or failure mode should a bounded diagnostic clarify?
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Privacy and scope acknowledgement
+      options:
+        - label: I have not included secrets, customer data, private logs, or production access details.
+          required: true
+        - label: I understand this is a scope-fit inquiry, not a purchase, certification, guarantee, or incident-response request.
+          required: true
